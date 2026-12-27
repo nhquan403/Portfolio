@@ -30,9 +30,11 @@ Chưa kiểm chứng: người phỏng vấn phản ứng thế nào với giao 
 
 Đã chọn hướng **Cinematic**. Bản mẫu đầy đủ: `design.html` (mở bằng trình duyệt). Đây là đích cần đạt, không phải code để chép sang Angular.
 
-- **Điểm nhấn:** khối kính 3D gồm 4 lớp (giao diện, API, sự kiện và cache, dữ liệu). Mỗi bước cuộn
-  đưa đúng một lớp ra giữa, có nhãn bám vào chi tiết và nội dung tương ứng. Khối đổi bên trái, phải theo từng bước; kéo chuột
-  để di chuyển và xoay; tới Contact thì ghép lại.
+- **Điểm nhấn:** mỗi bước cuộn có một mô hình kính 3D riêng, tháo rời rồi lắp thành mô hình kế tiếp. Mô hình và chữ luôn
+  ở hai bên đối diện và đổi bên theo từng bước (từ 641px trở lên). Kéo chuột để di chuyển và xoay.
+  - Mở đầu: khối 4 lớp. Giới thiệu: 5 bậc thang ứng với 5 công ty. Interface: laptop và điện thoại.
+  - API: cổng NestJS nối 4 module. Events: lõi cache với tin nhắn chạy quanh. Data: 3 tháp lưu trữ.
+- **Làm nổi điểm mạnh:** mỗi bước có một ô số liệu màu, từ khóa được tô nền cam nhạt.
 - **Bố cục:** Hero 3D (giới thiệu, tiểu sử, 4 lớp), Work (thẻ xếp chồng), Experience, How I work, Certificates, Tools, Contact.
 - **Font:** Geist 400/500/600.
 - **Màu:** nền `#08090b`, thẻ `#14161b`, chữ `#f3f2ef`, chữ phụ `#b4b7be`, viền `#ffffff1f`, cam `#ffb199`, xanh `#a9c6ff`. Chỉ có giao diện tối.
@@ -52,7 +54,7 @@ Còn thiếu từ chủ dự án: tên chính xác, ngày cấp và link xác th
 | 3 | 04/01 | Header, tách component, route | `gd`, `gr`, rename, chia cửa sổ |
 | 4 | 04/01 | Experience, thẻ Certificates | macro `q`, `cit`, `vat` |
 | 5 | 11/01 | Trang case study (HealthCare, Carz) | mark, jumplist `<C-o>` |
-| 6 | 18/01 | Khối kính 3D: dựng 4 lớp bằng Three.js | grep, quickfix, diagnostics |
+| 6 | 18/01 | Mô hình kính 3D bằng Three.js, làm từng mô hình một | grep, quickfix, diagnostics |
 | 7 | 18/01 | Gắn 3D vào scroll, thẻ nghiêng, `j`/`k` | visual block, search and replace |
 | 8 | 25/01 | A11y, SEO, tối ưu, deploy | git trong LazyVim |
 | - | 01/02 | Dự phòng, luyện thuyết trình | - |
