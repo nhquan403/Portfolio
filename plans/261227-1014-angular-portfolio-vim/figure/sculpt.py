@@ -22,40 +22,41 @@ def tube(p,pts,rs,m=7,g=.085,n=90):
     a=np.arctan2((v*side).sum(-1),(v*up).sum(-1)); return (ln(v)-rr*(1-g*(.5-.5*np.cos(a*m+tt*1.2))**3)).reshape(p.shape[:-1])
 # ---- head
 def cran(p):
-    d=smin(ell(p,(0,.16,-.06),(.88,.84,.88)),ell(p,(0,-.3,.08),(.81,.63,.74)),.3)
-    return smin(d,ell(p,(0,-.74,.36),(.34,.16,.26)),.3)
+    d=smin(ell(p,(0,.16,-.06),(.88,.84,.88)),ell(p,(0,-.29,.08),(.775,.64,.74)),.3)
+    return smin(d,ell(p,(0,-.74,.36),(.3,.16,.26)),.3)
 def head(p):
     d=cran(p); x=np.abs(p[...,0]); m=np.stack([x,p[...,1],p[...,2]],-1)
     e=ell(m,(.93,-.1,-.05),(.13,.23,.17)); e=smax(e,-ell(m,(1.05,-.08,.05),(.07,.14,.1)),.05); d=smin(d,e,.06)
     d=smin(d,ell(p,(0,-.2,.86),(.085,.075,.1)),.1)
     return smin(d,cap(p,(0,-.6,-.12),(0,-1.25,-.14),.3),.12)
+def bowl(p):
+    # rough shape of the fringe cut, only used to shade what lies under it
+    a=np.abs(np.arctan2(p[...,0],p[...,2])); h=.27-.3*ss(.8,1.5,a)-.45*ss(1.8,2.6,a); return smax(cran(p)-.12,(h-p[...,1])*.8,.05)
 def hair(p):
-    x,y,z=p[...,0],p[...,1],p[...,2]; a=np.abs(np.arctan2(x,z))
-    h=.56-.55*ss(.84,1.1,a)-.2*ss(1.08,1.2,a)+.36*ss(1.28,1.4,a)-.62*ss(1.72,2.15,a)
-    c=cran(p)-(.045+.05*ss(.1,.5,y)+.05*ss(1.9,2.6,a)); c=smax(c,(h-y)*.8,.05)
-    # one big swept shape, split into broad waves
-    w=[tube(p,[(-.56,.56,.52),(-.3,.84,.72),(.2,.88,.76),(.62,.62,.64),(.83,.36,.5)],[.1,.25,.25,.15,.03]),
-       tube(p,[(-.62,.68,.3),(-.24,1.1,.5),(.34,1.06,.46),(.88,.52,.2)],[.15,.26,.25,.07]),
-       tube(p,[(-.6,.72,.0),(-.1,1.12,.12),(.46,1.0,.08),(.88,.46,-.12)],[.18,.28,.26,.1]),
-       tube(p,[(-.55,.6,-.4),(0,1.02,-.3),(.5,.84,-.35),(.8,.3,-.45)],[.2,.3,.28,.12])]
-    t=w[0]
-    for q in w[1:]: t=smin(t,q,.05)
-    t=smin(t,ell(p,(0,.55,.0),(.82,.42,.72)),.1)
-    t=smax(t,(h-.02-.22*ss(.35,.8,x)-y)*.8,.06)
-    return smin(c,t,.09)
+    # the short layer under it: sideburns and nape
+    a=np.abs(np.arctan2(p[...,0],p[...,2])); h=.45-.62*ss(.98,1.14,a)+.3*ss(1.3,1.42,a)-.72*ss(1.72,2.1,a)
+    return smax(cran(p)-.03,(h-p[...,1])*.8,.03)
 # ---- shirt
 def torso(p):
-    q=p.copy(); d=cap(q,(-.34,-.16,-.02),(.34,-.16,-.02),.25)
-    d=smin(d,ell(p,(0,-.62,.0),(.56,.72,.42)),.22); d=smin(d,cap(p,(0,.02,-.03),(0,-.2,-.03),.24),.16)
+    q=p.copy(); d=cap(q,(-.32,-.17,-.02),(.32,-.17,-.02),.235)
+    d=smin(d,ell(p,(0,-.6,.0),(.485,.78,.385)),.22); d=smin(d,cap(p,(0,.02,-.03),(0,-.2,-.03),.24),.16)
     f=.012*np.sin(p[...,1]*13+p[...,0]*7*np.sign(p[...,0]))*ss(.2,.5,np.abs(p[...,0]))*ss(-.2,-.5,p[...,1])
     return d+f
 def shirt(p):
     d=torso(p); pl=smax(smax(d-.022,np.abs(p[...,0])-.075,.02),-p[...,2],.02); d=smin(d,pl,.012)
-    return smax(d,-cap(p,(0,.0,.0),(0,.6,.02),.235),.03)
+    d=smax(d,(-1.0+.05*np.cos(p[...,0]*5)-p[...,1]),.04); return smax(d,-cap(p,(0,.0,.0),(0,.6,.02),.235),.03)
 def collar(p):
     q=p-V(0,.09,-.01); y=q[...,1]-q[...,2]*-.16; r=np.sqrt(q[...,0]**2+q[...,2]**2)-.285-y*-.12
     d=np.maximum(np.abs(r)-.024,np.abs(y)-.095)-.012
     g=np.abs(q[...,0])-.018-.22*np.maximum(y+.04,0); return smax(d,-smax(g,-q[...,2],.02),.022)
+def pants(p):
+    m=np.stack([np.abs(p[...,0]),p[...,1],p[...,2]],-1); y=m[...,1]
+    d=smin(ell(m,(0,-.98,0),(.41,.26,.32)),cap(m,(.2,-1.02,0),(.235,-1.7,0),.205,.172),.07); d=d+.008*np.sin(y*30+m[...,2]*8)*ss(-1.4,-1.55,y)
+    d=smax(d,-1.7-y,.02); r_=np.sqrt((m[...,0]-.232)**2+m[...,2]**2); c=ln(np.stack([np.maximum(np.abs(r_-.165)-.012,0),np.maximum(np.abs(y+1.66)-.045,0)],-1))-.02
+    return smin(d,c,.012)
+def shoe(p):
+    m=np.stack([np.abs(p[...,0])-.25,p[...,1]+1.8,p[...,2]],-1); d=smin(ell(m,(0,-.02,.17),(.165,.12,.21)),ell(m,(0,.02,-.04),(.15,.15,.17)),.12)
+    return smax(d,-.07-m[...,1],.02)
 # ---- arm, hanging down from the shoulder
 def sleeve(p):
     y=p[...,1]; d=cap(p,(0,0,0),(0,-.5,0),.185,.165); d=d+.010*np.sin(y*34+p[...,0]*9)*ss(-.22,-.4,y)*ss(-.62,-.52,y)
@@ -77,21 +78,21 @@ def bake(f,lo,hi,h,keep,occ):
     for i,s in enumerate((.04,.1,.2,.34,.5)): ao+=w*np.clip(s-occ(vs+n*s),0,None)/s; w*=.72
     ao=np.clip(1-ao*.42,.22,1); S=np.abs(vs).max(); b=lambda a:base64.b64encode(a.tobytes()).decode()
     return dict(s=round(S,5),p=b((vs/S*32767).astype('<i2')),n=b((n*127).astype('i1')),a=b((ao*255).astype('u1')),i=b(fc.astype('<u2'))),len(vs)
-HS=.8; HY=.98
-hd=lambda p:np.minimum(head(p),hair(p)); bodyocc=lambda p:np.minimum(np.minimum(shirt(p),collar(p)),hd((p-V(0,HY,0))/HS)*HS)
+HS=.77; HY=.93
+hd=lambda p:np.minimum(head(p),np.minimum(hair(p),bowl(p))); bodyocc=lambda p:np.minimum(np.minimum(np.minimum(shirt(p),pants(p)),np.minimum(collar(p),shoe(p))),hd((p-V(0,HY,0))/HS)*HS)
 headocc=lambda p:np.minimum(hd(p),np.minimum(shirt(p*HS+V(0,HY,0)),collar(p*HS+V(0,HY,0)))/HS)
 armocc=lambda p:np.minimum(sleeve(p),fore(p))
 out={}
-for k,f,lo,hi,h,keep,o in (('head',head,(-1.2,-1.3,-1.1),(1.2,1.2,1.15),.03,9000,headocc),('hair',hair,(-1.2,-.9,-1.2),(1.2,1.6,1.25),.026,17000,headocc),
-  ('shirt',shirt,(-.8,-1.4,-.6),(.8,.3,.6),.026,8000,bodyocc),('collar',collar,(-.4,-.12,-.4),(.4,.32,.4),.0105,4600,bodyocc),
+for k,f,lo,hi,h,keep,o in (('head',head,(-1.2,-1.3,-1.1),(1.2,1.2,1.15),.03,9000,headocc),('hair',hair,(-1.2,-.9,-1.2),(1.2,1.6,1.25),.032,5000,headocc),
+  ('shirt',shirt,(-.8,-1.4,-.6),(.8,.3,.6),.026,7000,bodyocc),('pants',pants,(-.55,-1.8,-.45),(.55,-.6,.45),.024,5000,bodyocc),('shoe',shoe,(-.5,-2.,-.35),(.5,-1.5,.5),.02,3000,bodyocc),('collar',collar,(-.4,-.12,-.4),(.4,.32,.4),.0105,4600,bodyocc),
   ('sleeve',sleeve,(-.26,-.7,-.26),(.26,.24,.26),.017,3800,armocc),('fore',fore,(-.2,-1.45,-.2),(.3,-.3,.2),.0135,4600,armocc)):
     out[k],n=bake(f,lo,hi,h,keep,o); print(k,n)
 # where the face actually is, so features lie on the skin
 def fz(x,y):
     z=np.linspace(.2,1.2,1200); d=head(np.stack([np.full_like(z,x),np.full_like(z,y),z],-1)); i=np.where(d<0)[0]; return float(z[i[-1]])
 line=lambda P:[[round(x,3),round(y,3),round(fz(x,y),4)] for x,y in P]
-out['face']=dict(eye=line([(.33,-.06)])[0],brow=line([(.17,.2),(.25,.232),(.35,.24),(.45,.222),(.54,.17)]),smile=line([(-.15,-.43),(-.08,-.468),(0,-.482),(.08,-.468),(.15,-.43)]),mouth=line([(0,-.46)])[0],cheek=line([(.52,-.3)])[0])
+out['face']=dict(eye=line([(.33,-.1)])[0],brow=line([(.19,.165),(.27,.19),(.35,.196),(.44,.182),(.52,.14)]),smile=line([(-.17,-.41),(-.09,-.455),(0,-.472),(.09,-.455),(.17,-.41)]),mouth=line([(0,-.45)])[0],cheek=line([(.52,-.3)])[0])
 out['btn']=[]
-for y in (-.08,-.26,-.44):
+for y in (-.08,-.27,-.46,-.65,-.84):
     z=np.linspace(0,.8,800); d=shirt(np.stack([0*z,0*z+y,z],-1)); out['btn'].append([y,round(float(z[np.where(d<0)[0][-1]]),4)])
 s=json.dumps(out,separators=(',',':')); open('figure.json','w').write(s); print(len(s)//1024,'KB')
