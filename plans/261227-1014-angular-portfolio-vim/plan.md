@@ -1,6 +1,6 @@
 # Portfolio Angular, tự gõ bằng LazyVim
 
-Trạng thái: đang ở Bài 1. Claude soạn và kiểm thử từng đoạn code, chủ dự án tự gõ.
+Trạng thái: thiết kế đã chốt ngày 27/12, đang ở Bài 1. Claude soạn và kiểm thử từng đoạn code, chủ dự án tự gõ.
 
 ## Hợp đồng
 
@@ -56,9 +56,9 @@ Còn thiếu từ chủ dự án: tên chính xác, ngày cấp và link xác th
 
 | Bài | Tuần | Làm gì | Kỹ năng Vim |
 |---|---|---|---|
-| 1 | 28/12 | Dựng project, hero | `ci'`, `Vjjj`, `yy`/`p`, `.`, chuyển buffer |
-| 2 | 28/12 | Font, màu, token Tailwind | text object, `<C-a>`, flash `s` |
-| 3 | 04/01 | Header, tách component, route | `gd`, `gr`, rename, chia cửa sổ |
+| 1 | 28/12 | Dựng project, font, màu, hero tĩnh | `ci'`, `Vjjj`, `yy`/`p`, `.`, chuyển buffer |
+| 2 | 28/12 | Header cố định, hai nút hero, nền chuyển màu | text object, `<C-a>`, flash `s` |
+| 3 | 04/01 | Tách component, route, khung các mục | `gd`, `gr`, rename, chia cửa sổ |
 | 4 | 04/01 | Experience, thẻ Certificates | macro `q`, `cit`, `vat` |
 | 5 | 11/01 | Trang case study (HealthCare, Carz) | mark, jumplist `<C-o>` |
 | 6 | 18/01 | Mô hình kính 3D bằng Three.js, làm từng mô hình một | grep, quickfix, diagnostics |
