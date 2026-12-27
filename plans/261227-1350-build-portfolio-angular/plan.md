@@ -28,7 +28,7 @@ Thiết kế đã chốt nằm ở [plan thiết kế](../261227-1014-angular-po
 
 | # | Phase | Buổi | Xong trước | Status |
 |---|---|---|---|---|
-| 1 | [Dựng project](./phase-01-start.md) | 2 | 29/12 | Pending |
+| 1 | [Dựng project](./phase-01-start.md) | 2 | 29/12 | In progress |
 | 2 | [Nội dung và hero tĩnh](./phase-02-content-and-hero.md) | 2 | 31/12 | Pending |
 | 3 | [Khung trang: menu, chân trang, các mục](./phase-03-app-shell.md) | 4 | 04/01 | Pending |
 | 4 | [Đưa lên mạng sớm và CI](./phase-04-deploy-and-ci.md) | 1 | 05/01 | Pending |
@@ -66,6 +66,7 @@ Cấu trúc thư mục và luật import: xem mục Cấu trúc code trong [plan
 
 - Không `any`; dữ liệu `readonly`; signal cho trạng thái; phần tính toán là hàm thuần và có test.
 - Mọi mô hình 3D theo cùng một hợp đồng `Model`, nên thêm mô hình mới không phải sửa `SceneHost`.
+- Thụt lề 4 dấu cách, riêng JSON và YAML là 2; cấu hình ở `.editorconfig`.
 - Mỗi commit một việc. Không đẩy code khi lint, test hoặc build còn đỏ.
 
 ## Câu hỏi còn mở
