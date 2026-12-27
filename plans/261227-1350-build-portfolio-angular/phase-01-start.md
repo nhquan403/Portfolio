@@ -29,28 +29,19 @@ Repo có project Angular 22 chạy được, có luật format, lint và ranh gi
 - [x] Mở LazyVim, bật extra `lang.angular`, `lang.tailwind`, `formatting.prettier` bằng `:LazyExtras`.
 - [x] Cài `angular-eslint`, thêm luật cấm `content`, `shared`, `core` import từ `features`.
 - [ ] Đổi `outputMode` sang `static` và gỡ phần server Express, vì trang chỉ cần HTML tĩnh.
-- [ ] Thay trang mẫu bằng khung `app.ts` chỉ có `<router-outlet />`, sửa test cho khớp.
+- [x] Thay trang mẫu bằng khung `app.ts` chỉ có `<router-outlet />`, sửa test cho khớp.
 - [ ] Tạo repo sạch: README ngắn, commit đầu tiên, đẩy `main`, đặt `main` làm nhánh mặc định trên GitHub.
 
 ## Đang dừng ở đây (27/12)
 
-**Đã có trên `main`:** `chore: scaffold angular app`, `chore: add eslint` (gồm cả luật import, đã thử và chạy đúng).
+**Đã có trên `main`, đã kiểm tra lint, test và build đều qua:** dựng project, ESLint với luật import, thụt lề 4 dấu cách, `app.ts` và `app.spec.ts` mới, đã xóa trang mẫu.
 
-**Đang dở trên máy, chưa commit** (theo lời kể, chưa xem được file):
+**Còn lại của phase, theo thứ tự:**
 
-1. `src/app/app.ts`: thay bằng khung chỉ có `<main><router-outlet /></main>`.
-2. `.editorconfig`: đổi `indent_size` sang 4, riêng `json, yml, yaml` giữ 2; chạy `npx prettier --write src eslint.config.js`.
-
-**Làm tiếp theo thứ tự:**
-
-1. Kiểm tra `app.ts` và `.editorconfig`.
-2. Gõ lại `app.spec.ts` (một test: `router-outlet` nằm trong `main`).
-3. Xóa `src/app/app.html`, `src/app/app.css`.
-4. `npm install --package-lock-only`, vì lock file trên `main` đang lệch và `npm ci` báo lỗi.
-5. Lint, test, rồi commit: `style: use four space indentation`, `refactor: replace starter page with app shell`.
-6. README: "unit test" thành "unit tests".
-7. Đoạn cuối: `outputMode` sang `static`, gỡ `ssr.entry`, `security`, `src/server.ts`, `express`, `@types/express` và script `serve:ssr:portfolio`. Đã thử trên bản sao: lint, test, build đều qua.
-8. Đặt `main` làm nhánh mặc định trên GitHub.
+1. `npm install --package-lock-only`: lock file trên `main` vẫn lệch, `npm ci` báo lỗi. Chạy `npm ci` để kiểm tra, rồi commit `build: sync package lock`.
+2. README: "unit test" thành "unit tests", commit `docs: fix readme typo`.
+3. Bỏ server: `outputMode` sang `static`, gỡ `ssr.entry`, `security`, `src/server.ts`, `express`, `@types/express` và script `serve:ssr:portfolio`. Commit `build: prerender to static output`. Đã thử trên bản sao: lint và build đều qua.
+4. Đặt `main` làm nhánh mặc định trên GitHub.
 
 **Cách hướng dẫn hợp nhất:** máy Mac, bàn phím không có mũi tên. Đưa từng đoạn ngắn, ghi rõ từng phím Vim theo thứ tự gõ từ trên xuống, chờ báo xong rồi mới qua đoạn kế.
 
