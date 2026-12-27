@@ -52,6 +52,26 @@ Chưa kiểm chứng: người phỏng vấn phản ứng thế nào với giao 
 
 Còn thiếu từ chủ dự án: tên chính xác, ngày cấp và link xác thực của chứng chỉ AWS và Claude.
 
+## Cấu trúc code
+
+Chuẩn chung: viết như dự án thật của một nhóm, mỗi file một việc, ai mở repo cũng tìm được chỗ cần sửa.
+
+```
+src/app/
+  app.ts, app.config.ts, app.routes.ts   khung và route, không chứa giao diện
+  core/                                  thứ chỉ có một trong app: header, footer, service toàn cục
+  content/                               nội dung có kiểu dữ liệu: hồ sơ, dự án, chứng chỉ
+  shared/                                thứ dùng lại từ hai nơi trở lên: nút, directive, nền 3D
+  features/home/                         trang chủ, mỗi mục một thư mục con: hero, work, contact
+  features/case-study/                   trang chi tiết dự án, nạp riêng
+```
+
+- Chia theo tính năng, không chia theo loại file. File spec nằm cạnh file nó kiểm tra. Chỉ tạo thư mục khi có file đầu tiên.
+- `content`, `shared`, `core` không được import từ `features`; ESLint chặn việc này.
+- Component giao diện nhận dữ liệu qua `input.required()`, chỉ trang mới lấy từ `content`.
+- Dùng signal, `readonly`, không dùng `any`. Route nạp bằng `loadComponent`. Three.js nạp bằng `@defer`.
+- Mỗi commit một việc, theo conventional commits; lint, test, build đều phải qua trước khi đẩy.
+
 ## Lộ trình
 
 | Bài | Tuần | Làm gì | Kỹ năng Vim |
