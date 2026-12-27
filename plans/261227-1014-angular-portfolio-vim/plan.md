@@ -37,7 +37,10 @@ Chưa kiểm chứng: người phỏng vấn phản ứng thế nào với giao 
 - **Làm nổi điểm mạnh:** mỗi bước có một ô số liệu màu, từ khóa được tô nền cam nhạt.
 - **Work:** 3 tấm màu lớn xếp chồng khi cuộn, mỗi tấm có màn hình sản phẩm riêng; thêm 3 thẻ Buymed warehouse, HRM, Circa ERP.
 - **Experience:** cột trái đứng yên, năm và thanh Frontend/Backend chạy theo công ty đang đọc; bên phải là thẻ từng công ty.
-- **Certificates:** huy hiệu AWS SAA thật ở ô lớn, 5 thẻ Claude (tên đang là mẫu, chờ tên thật). Hình nằm trong `img/`.
+- **Chi tiết dự án:** nút "Open the case study" mở trang toàn màn hình, có sơ đồ hệ thống chạy từng bước theo 3 tình huống.
+- **Skills:** bàn phím 3D 28 phím, mỗi phím một công nghệ; rê chuột hoặc gõ chữ cái đầu để xem (trừ `j`, `k`).
+- **Certificates:** tủ kính 3D trưng bày AWS SAA và 5 huy hiệu Claude chính thức từ Credly (chờ xác nhận tên). Hình trong `img/`.
+- **How I work:** một khối 4 bước: thống nhất, chia module, review và test, giữ tốc độ.
 - **Bố cục:** Hero 3D (giới thiệu, tiểu sử, 4 lớp), Work (thẻ xếp chồng), Experience, How I work, Certificates, Tools, Contact.
 - **Font:** Geist 400/500/600.
 - **Màu:** nền `#08090b`, thẻ `#14161b`, chữ `#f3f2ef`, chữ phụ `#b4b7be`, viền `#ffffff1f`, cam `#ffb199`, xanh `#a9c6ff`. Chỉ có giao diện tối.
