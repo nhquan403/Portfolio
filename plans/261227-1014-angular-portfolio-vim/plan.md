@@ -6,7 +6,7 @@ Trạng thái: đang ở Bài 1. Claude soạn và kiểm thử từng đoạn c
 
 - **Kết quả:** portfolio tiếng Anh đã deploy, dùng để đi phỏng vấn sau Tết (mùng 1 là 06/02/2027).
 - **Ràng buộc:** Angular 22, Tailwind 4, prerender tĩnh. Chủ dự án tự gõ code trong LazyVim. Claude không commit code trong `src/`.
-- **Không làm:** CMS, blog, đăng nhập, backend riêng, cảnh 3D toàn trang.
+- **Không làm:** CMS, blog, đăng nhập, backend riêng, thế giới 3D phải điều khiển mới xem được nội dung.
 - **Nghiệm thu:**
   - Lighthouse mobile từ 90 điểm ở cả 4 hạng mục.
   - Không tràn ngang ở 390px; dùng được hoàn toàn bằng bàn phím; tôn trọng `prefers-reduced-motion`.
@@ -22,21 +22,23 @@ Trạng thái: đang ở Bài 1. Claude soạn và kiểm thử từng đoạn c
 | C. Thế giới 3D kiểu Bruno Simon | Có nhiều thời gian và máy người xem đủ mạnh | Mở trên điện thoại hoặc trễ hạn |
 
 Cách thể hiện hình ảnh: xem mục Hệ thống thiết kế.
-Lớp phụ: điều hướng bằng `j`/`k` và thanh trạng thái kiểu Vim, không bắt buộc phải biết để dùng trang.
+Lớp phụ: điều hướng bằng `j`/`k` kiểu Vim, không bắt buộc phải biết để dùng trang.
 
 Chưa kiểm chứng: người phỏng vấn phản ứng thế nào với giao diện. Cho 2-3 đồng nghiệp xem bản nháp ở Bài 5.
 
 ## Hệ thống thiết kế
 
-Yêu cầu của chủ dự án: hiện đại, chuyên nghiệp, mượt. Hướng "bản đồ metro" đã bị loại vì xấu.
+Đã chọn hướng **Cinematic**. Bản mẫu đầy đủ: `design.html` (mở bằng trình duyệt). Đây là đích cần đạt, không phải code để chép sang Angular.
 
-Đang chờ chọn một trong ba hướng ở `directions.html` (mở bằng trình duyệt):
+- **Điểm nhấn:** khối kính 3D gồm 4 lớp (giao diện, API, sự kiện và cache, dữ liệu). Cuộn trang thì các lớp tách ra, tới Contact thì ghép lại.
+- **Bố cục:** Hero 3D, Work (thẻ xếp chồng), Experience, Certificates, Tools, Contact.
+- **Font:** Geist 400/500/600.
+- **Màu:** nền `#08090b`, thẻ `#14161b`, chữ `#f3f2ef`, chữ phụ `#b4b7be`, viền `#ffffff1f`, cam `#ffb199`, xanh `#a9c6ff`. Chỉ có giao diện tối.
+- **Thư viện:** Three.js, nạp bằng `@defer` và chỉ chạy trên trình duyệt để không ảnh hưởng prerender.
+- **Dự phòng:** không có WebGL thì hiện dải màu tĩnh; `prefers-reduced-motion` thì tắt chuyển động tự chạy.
+- **Component:** tự viết bằng Tailwind vì shadcn/ui chỉ dành cho React.
 
-- **A. Cinematic:** nền tối, dải sáng WebGL chuyển động chậm, giao diện sản phẩm trên thẻ kính.
-- **B. Bento:** nền sáng, lưới ô bo tròn, mỗi ô là một giao diện sản phẩm.
-- **C. Type:** đơn sắc, tên thật lớn, danh sách dự án đổi hình khi rê chuột.
-
-Màu, font và nội dung Bài 2 chốt sau khi chọn. Component tự viết bằng Tailwind vì shadcn/ui chỉ dành cho React.
+Còn thiếu từ chủ dự án: tên chính xác, ngày cấp và link xác thực của chứng chỉ AWS và Claude.
 
 ## Lộ trình
 
@@ -45,10 +47,10 @@ Màu, font và nội dung Bài 2 chốt sau khi chọn. Component tự viết b�
 | 1 | 28/12 | Dựng project, hero | `ci'`, `Vjjj`, `yy`/`p`, `.`, chuyển buffer |
 | 2 | 28/12 | Font, màu, token Tailwind | text object, `<C-a>`, flash `s` |
 | 3 | 04/01 | Header, tách component, route | `gd`, `gr`, rename, chia cửa sổ |
-| 4 | 04/01 | Timeline kinh nghiệm | macro `q`, `cit`, `vat` |
+| 4 | 04/01 | Experience, thẻ Certificates | macro `q`, `cit`, `vat` |
 | 5 | 11/01 | Trang case study (HealthCare, Carz) | mark, jumplist `<C-o>` |
-| 6 | 18/01 | Phần tương tác chính của hướng đã chọn, bằng signal | grep, quickfix, diagnostics |
-| 7 | 18/01 | Chuyển động, `j`/`k`, thanh trạng thái | visual block, search and replace |
+| 6 | 18/01 | Khối kính 3D: dựng 4 lớp bằng Three.js | grep, quickfix, diagnostics |
+| 7 | 18/01 | Gắn 3D vào scroll, thẻ nghiêng, `j`/`k` | visual block, search and replace |
 | 8 | 25/01 | A11y, SEO, tối ưu, deploy | git trong LazyVim |
 | - | 01/02 | Dự phòng, luyện thuyết trình | - |
 
