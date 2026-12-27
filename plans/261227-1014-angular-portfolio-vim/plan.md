@@ -30,8 +30,9 @@ Chưa kiểm chứng: người phỏng vấn phản ứng thế nào với giao 
 
 Đã chọn hướng **Cinematic**. Bản mẫu đầy đủ: `design.html` (mở bằng trình duyệt). Đây là đích cần đạt, không phải code để chép sang Angular.
 
-- **Điểm nhấn:** khối kính 3D gồm 4 lớp (giao diện, API, sự kiện và cache, dữ liệu). Cuộn trang thì các lớp tách ra, tới Contact thì ghép lại.
-- **Bố cục:** Hero 3D, Work (thẻ xếp chồng), Experience, Certificates, Tools, Contact.
+- **Điểm nhấn:** khối kính 3D gồm 4 lớp (giao diện, API, sự kiện và cache, dữ liệu). Mỗi bước cuộn
+  đưa đúng một lớp ra giữa, có nhãn bám vào chi tiết và nội dung tương ứng. Kéo chuột để xoay; tới Contact thì ghép lại.
+- **Bố cục:** Hero 3D (giới thiệu, tiểu sử, 4 lớp), Work (thẻ xếp chồng), Experience, Certificates, Tools, Contact.
 - **Font:** Geist 400/500/600.
 - **Màu:** nền `#08090b`, thẻ `#14161b`, chữ `#f3f2ef`, chữ phụ `#b4b7be`, viền `#ffffff1f`, cam `#ffb199`, xanh `#a9c6ff`. Chỉ có giao diện tối.
 - **Thư viện:** Three.js, nạp bằng `@defer` và chỉ chạy trên trình duyệt để không ảnh hưởng prerender.
