@@ -41,7 +41,7 @@ Chưa kiểm chứng: người phỏng vấn phản ứng thế nào với giao 
 - **Skills:** bàn phím 3D 28 phím, mỗi phím một công nghệ; rê chuột hoặc gõ chữ cái đầu để xem (trừ `j`, `k`).
 - **Certificates:** tủ kính 3D trưng bày AWS SAA và 5 huy hiệu Claude chính thức từ Credly (chờ xác nhận tên). Hình trong `img/`.
 - **How I work:** một khối 4 bước: thống nhất, chia module, review và test, giữ tốc độ.
-- **Contact:** chữ "Let's talk", lá thư điền chỗ trống (mở email hoặc sao chép), dải email, GitHub, LinkedIn, CV. Không cần backend.
+- **Contact:** chữ "Let's talk", lá thư điền chỗ trống (mở email hoặc sao chép), dải email, GitHub, LinkedIn, CV. Không cần backend. Bên phải là nhân vật chibi 3D dựng bằng code Three.js (không dùng ảnh gốc): nhìn theo chuột, chớp mắt, vẫy tay, bong bóng thoại đổi theo ô đang điền. Máy không có WebGL thì ẩn nhân vật.
 - **Bố cục:** Hero 3D (giới thiệu, tiểu sử, 4 lớp), Work (thẻ xếp chồng), Experience, How I work, Certificates, Tools, Contact.
 - **Font:** Geist 400/500/600.
 - **Màu:** nền `#08090b`, thẻ `#14161b`, chữ `#f3f2ef`, chữ phụ `#b4b7be`, viền `#ffffff1f`, cam `#ffb199`, xanh `#a9c6ff`. Chỉ có giao diện tối.
