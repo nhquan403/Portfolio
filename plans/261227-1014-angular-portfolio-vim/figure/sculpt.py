@@ -28,13 +28,13 @@ def head(p):
     d=cran(p); x=np.abs(p[...,0]); m=np.stack([x,p[...,1],p[...,2]],-1)
     e=ell(m,(.93,-.1,-.05),(.13,.23,.17)); e=smax(e,-ell(m,(1.05,-.08,.05),(.07,.14,.1)),.05); d=smin(d,e,.06)
     d=smin(d,ell(p,(0,-.2,.86),(.085,.075,.1)),.1)
-    return smin(d,cap(p,(0,-.6,-.12),(0,-1.25,-.14),.3),.12)
+    return smin(d,cap(p,(0,-.6,-.12),(0,-1.2,-.06),.27,.17),.12)
 def bowl(p):
     # rough shape of the fringe cut, only used to shade what lies under it
     a=np.abs(np.arctan2(p[...,0],p[...,2])); h=.27-.3*ss(.8,1.5,a)-.45*ss(1.8,2.6,a); return smax(cran(p)-.12,(h-p[...,1])*.8,.05)
 def hair(p):
     # the short layer under it: sideburns and nape
-    a=np.abs(np.arctan2(p[...,0],p[...,2])); h=.45-.62*ss(.98,1.14,a)+.3*ss(1.3,1.42,a)-.72*ss(1.72,2.1,a)
+    a=np.abs(np.arctan2(p[...,0],p[...,2])); h=.45-.62*ss(.98,1.14,a)+.3*ss(1.3,1.42,a)-.66*ss(1.6,2.35,a)
     return smax(cran(p)-.03,(h-p[...,1])*.8,.03)
 # ---- shirt
 def torso(p):
@@ -63,10 +63,13 @@ def sleeve(p):
     d=smax(d,-.58-y,.03); r=np.sqrt(p[...,0]**2+p[...,2]**2); c=ln(np.stack([np.maximum(np.abs(r-.15)-.012,0),np.maximum(np.abs(y+.585)-.05,0)],-1))-.024
     return smin(d,c,.012)
 def fore(p):
-    d=cap(p,(0,-.45,0),(0,-.98,0),.125,.083); h=ell(p,(0,-1.13,0),(.115,.135,.062)); d=smin(d,h,.07)
-    for x,l,t in((-.078,.12,-.2),(-.027,.155,-.06),(.027,.15,.06),(.076,.11,.2)):
-        d=smin(d,cap(p,(x,-1.2,0),(x+np.sin(t)*l,-1.2-l,.02),.034,.029),.022)
-    return smin(d,cap(p,(.08,-1.08,.01),(.2,-1.19,.035),.042,.034),.045)
+    d=cap(p,(0,-.45,0),(0,-.99,0),.12,.07); h=ell(p,(0,-1.115,.004),(.096,.125,.052)); d=smin(d,h,.075)
+    d=smin(d,ell(p,(.045,-1.09,.022),(.05,.075,.042)),.05)
+    for x,l,t,r in((-.07,.125,-.16,.0255),(-.0245,.16,-.05,.0285),(.0225,.168,.03,.029),(.068,.145,.13,.0285)):
+        a=(x,-1.185,0); b=(x+np.sin(t)*l*.55,-1.185-l*.55,.012); c=(x+np.sin(t)*l*.85,-1.185-l,.045)
+        d=smin(d,np.minimum(cap(p,a,b,r+.002,r),cap(p,b,c,r,r*.86)),.016)
+    th=np.minimum(cap(p,(.06,-1.07,.018),(.125,-1.15,.04),.036,.031),cap(p,(.125,-1.15,.04),(.145,-1.225,.06),.031,.026))
+    return smin(d,th,.035)
 def bake(f,lo,hi,h,keep,occ):
     ax=[np.arange(a,b+h,h) for a,b in zip(lo,hi)]; g=np.stack(np.meshgrid(*ax,indexing='ij'),-1); v=f(g)
     vs,fc,_,_=marching_cubes(v,0,spacing=(h,)*3); vs=vs+V(*lo); vs,fc=fs.simplify(vs.astype(np.float32),fc[:,::-1].astype(np.int32),target_count=keep); vs=vs.astype(float)
@@ -85,7 +88,7 @@ armocc=lambda p:np.minimum(sleeve(p),fore(p))
 out={}
 for k,f,lo,hi,h,keep,o in (('head',head,(-1.2,-1.3,-1.1),(1.2,1.2,1.15),.03,9000,headocc),('hair',hair,(-1.2,-.9,-1.2),(1.2,1.6,1.25),.032,5000,headocc),
   ('shirt',shirt,(-.8,-1.4,-.6),(.8,.3,.6),.026,7000,bodyocc),('pants',pants,(-.55,-1.8,-.45),(.55,-.6,.45),.024,5000,bodyocc),('shoe',shoe,(-.5,-2.,-.35),(.5,-1.5,.5),.02,3000,bodyocc),
-  ('sleeve',sleeve,(-.26,-.7,-.26),(.26,.24,.26),.017,3800,armocc),('fore',fore,(-.2,-1.45,-.2),(.3,-.3,.2),.0135,4600,armocc)):
+  ('sleeve',sleeve,(-.26,-.7,-.26),(.26,.24,.26),.017,3800,armocc),('fore',fore,(-.2,-1.45,-.2),(.3,-.3,.2),.0095,7600,armocc)):
     out[k],n=bake(f,lo,hi,h,keep,o); print(k,n)
 # where the face actually is, so features lie on the skin
 def fz(x,y):
