@@ -1,6 +1,6 @@
 # Portfolio Angular, tự gõ bằng LazyVim
 
-Trạng thái: thiết kế đã chốt ngày 27/12, đang ở Bài 1. Claude soạn và kiểm thử từng đoạn code, chủ dự án tự gõ.
+Trạng thái: thiết kế đã chốt ngày 27/12/2026. Đây là tài liệu thiết kế và cấu trúc; các bước code nằm ở [plan tự code](../261227-1350-build-portfolio-angular/plan.md).
 
 ## Hợp đồng
 
@@ -24,7 +24,7 @@ Trạng thái: thiết kế đã chốt ngày 27/12, đang ở Bài 1. Claude so
 Cách thể hiện hình ảnh: xem mục Hệ thống thiết kế.
 Lớp phụ: điều hướng bằng `j`/`k` kiểu Vim, không bắt buộc phải biết để dùng trang.
 
-Chưa kiểm chứng: người phỏng vấn phản ứng thế nào với giao diện. Cho 2-3 đồng nghiệp xem bản nháp ở Bài 5.
+Chưa kiểm chứng: người phỏng vấn phản ứng thế nào với giao diện. Cho 2-3 đồng nghiệp xem bản nháp ở mốc 15/01.
 
 ## Hệ thống thiết kế
 
@@ -74,19 +74,4 @@ src/app/
 
 ## Lộ trình
 
-| Bài | Tuần | Làm gì | Kỹ năng Vim |
-|---|---|---|---|
-| 1 | 28/12 | Dựng project, font, màu, hero tĩnh | `ci'`, `Vjjj`, `yy`/`p`, `.`, chuyển buffer |
-| 2 | 28/12 | Header cố định, hai nút hero, nền chuyển màu | text object, `<C-a>`, flash `s` |
-| 3 | 04/01 | Tách component, route, khung các mục | `gd`, `gr`, rename, chia cửa sổ |
-| 4 | 04/01 | Experience, thẻ Certificates | macro `q`, `cit`, `vat` |
-| 5 | 11/01 | Trang case study (HealthCare, Carz) | mark, jumplist `<C-o>` |
-| 6 | 18/01 | Mô hình kính 3D bằng Three.js, làm từng mô hình một | grep, quickfix, diagnostics |
-| 7 | 18/01 | Gắn 3D vào scroll, thẻ nghiêng, `j`/`k` | visual block, search and replace |
-| 8 | 25/01 | A11y, SEO, tối ưu, deploy | git trong LazyVim |
-| - | 01/02 | Dự phòng, luyện thuyết trình | - |
-
-## Vòng cải tiến (từ Bài 8)
-
-Chỉ số: điểm Lighthouse mobile thấp nhất trong 4 hạng mục. Mỗi vòng sửa một thứ, chạy build và test,
-giữ lại nếu điểm tăng. Tối đa 8 vòng, dừng khi cả 4 hạng mục từ 95 điểm. Mốc ban đầu đo ở đầu Bài 8.
+Xem [plan tự code](../261227-1350-build-portfolio-angular/plan.md).
