@@ -35,6 +35,9 @@ Chưa kiểm chứng: người phỏng vấn phản ứng thế nào với giao 
   - Mở đầu: khối 4 lớp. Giới thiệu: 5 bậc thang ứng với 5 công ty. Interface: laptop và điện thoại.
   - API: cổng NestJS nối 4 module. Events: lõi cache với tin nhắn chạy quanh. Data: 3 tháp lưu trữ.
 - **Làm nổi điểm mạnh:** mỗi bước có một ô số liệu màu, từ khóa được tô nền cam nhạt.
+- **Work:** 3 tấm màu lớn xếp chồng khi cuộn, mỗi tấm có màn hình sản phẩm riêng; thêm 3 thẻ Buymed warehouse, HRM, Circa ERP.
+- **Experience:** cột trái đứng yên, năm và thanh Frontend/Backend chạy theo công ty đang đọc; bên phải là thẻ từng công ty.
+- **Certificates:** huy hiệu AWS SAA thật ở ô lớn, 5 thẻ Claude (tên đang là mẫu, chờ tên thật). Hình nằm trong `img/`.
 - **Bố cục:** Hero 3D (giới thiệu, tiểu sử, 4 lớp), Work (thẻ xếp chồng), Experience, How I work, Certificates, Tools, Contact.
 - **Font:** Geist 400/500/600.
 - **Màu:** nền `#08090b`, thẻ `#14161b`, chữ `#f3f2ef`, chữ phụ `#b4b7be`, viền `#ffffff1f`, cam `#ffb199`, xanh `#a9c6ff`. Chỉ có giao diện tối.
