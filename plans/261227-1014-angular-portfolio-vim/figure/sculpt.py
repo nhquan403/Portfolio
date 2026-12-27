@@ -84,7 +84,7 @@ headocc=lambda p:np.minimum(hd(p),np.minimum(shirt(p*HS+V(0,HY,0)),collar(p*HS+V
 armocc=lambda p:np.minimum(sleeve(p),fore(p))
 out={}
 for k,f,lo,hi,h,keep,o in (('head',head,(-1.2,-1.3,-1.1),(1.2,1.2,1.15),.03,9000,headocc),('hair',hair,(-1.2,-.9,-1.2),(1.2,1.6,1.25),.032,5000,headocc),
-  ('shirt',shirt,(-.8,-1.4,-.6),(.8,.3,.6),.026,7000,bodyocc),('pants',pants,(-.55,-1.8,-.45),(.55,-.6,.45),.024,5000,bodyocc),('shoe',shoe,(-.5,-2.,-.35),(.5,-1.5,.5),.02,3000,bodyocc),('collar',collar,(-.4,-.12,-.4),(.4,.32,.4),.0105,4600,bodyocc),
+  ('shirt',shirt,(-.8,-1.4,-.6),(.8,.3,.6),.026,7000,bodyocc),('pants',pants,(-.55,-1.8,-.45),(.55,-.6,.45),.024,5000,bodyocc),('shoe',shoe,(-.5,-2.,-.35),(.5,-1.5,.5),.02,3000,bodyocc),
   ('sleeve',sleeve,(-.26,-.7,-.26),(.26,.24,.26),.017,3800,armocc),('fore',fore,(-.2,-1.45,-.2),(.3,-.3,.2),.0135,4600,armocc)):
     out[k],n=bake(f,lo,hi,h,keep,o); print(k,n)
 # where the face actually is, so features lie on the skin
