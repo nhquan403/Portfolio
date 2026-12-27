@@ -26,6 +26,17 @@ Lớp phụ: điều hướng bằng `j`/`k` và thanh trạng thái kiểu Vim,
 
 Chưa kiểm chứng: người phỏng vấn có thích sơ đồ hay không. Cách thử rẻ nhất là cho 2-3 đồng nghiệp xem bản nháp ở Bài 5.
 
+## Hệ thống thiết kế
+
+Bản mẫu bấm được: `mockup.html` (mở bằng trình duyệt). Đây là đích cần đạt, không phải code để chép sang Angular.
+
+- **Ý tưởng:** backend là một bản đồ metro. Mỗi loại request là một tuyến, mỗi dịch vụ là một ga.
+- **Font:** Be Vietnam Pro 400/500/700/800; JetBrains Mono chỉ dùng cho thanh trạng thái.
+- **Màu (sáng / tối):** nền `#fff` / `#0e1116`, chữ `#0e1116` / `#f4f5f7`, chữ phụ `#4b515c` / `#b3bac6`,
+  xanh `#0a5cff` / `#4d8bff`, đỏ `#e01f18` / `#ff5a50`, vàng `#ffb400`.
+- **Chuyển động:** một chuyển động chính là đoàn tàu ở hero; còn lại là hover 200-500ms. Tắt hết khi `prefers-reduced-motion`.
+- **Component:** tự viết bằng Tailwind. shadcn/ui chỉ dành cho React nên không dùng ở đây.
+
 ## Lộ trình
 
 | Bài | Tuần | Làm gì | Kỹ năng Vim |
@@ -35,7 +46,7 @@ Chưa kiểm chứng: người phỏng vấn có thích sơ đồ hay không. C�
 | 3 | 04/01 | Header, tách component, route | `gd`, `gr`, rename, chia cửa sổ |
 | 4 | 04/01 | Timeline kinh nghiệm | macro `q`, `cit`, `vat` |
 | 5 | 11/01 | Trang case study (HealthCare, Carz) | mark, jumplist `<C-o>` |
-| 6 | 18/01 | Sơ đồ hệ thống tương tác bằng signal | grep, quickfix, diagnostics |
+| 6 | 18/01 | Bản đồ metro ở hero bằng signal và SVG | grep, quickfix, diagnostics |
 | 7 | 18/01 | Chuyển động, `j`/`k`, thanh trạng thái | visual block, search and replace |
 | 8 | 25/01 | A11y, SEO, tối ưu, deploy | git trong LazyVim |
 | - | 01/02 | Dự phòng, luyện thuyết trình | - |
