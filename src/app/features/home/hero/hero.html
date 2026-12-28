@@ -1,0 +1,29 @@
+<section class="bg-radial-[at_80%_40%] from-ice/15 to-night to-60%">
+    <div class="mx-auto flex min-h-svh max-w-7xl flex-col px-5 pt-28 pb-10">
+        <div class="my-auto max-w-2xl">
+            <h1 class="text-5xl leading-none tracking-tighter md:text-7xl">
+                Calm software
+                <br />
+                for busy systems
+            </h1>
+            <p class="mt-7 text-lg text-soft">
+                I'm {{ profile().name }}, {{ profile().role }}. I build
+                <mark class="rounded bg-peach/20 px-1 text-ink">{{ profile().strength }}</mark>
+                for {{ profile().domains }}.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+                <a appButton href="#work">See my work</a>
+                <a appButton variant="secondary" href="#contact">Contact me</a>
+            </div>
+        </div>
+
+        <dl class="mt-16 grid grid-cols-2 gap-6 border-t border-line pt-5 md:grid-cols-4">
+            @for (fact of profile().facts; track fact.label) {
+                <div class="flex flex-col-reverse justify-end">
+                    <dt class="text-soft">{{ fact.label }}</dt>
+                    <dd class="text-2xl font-medium text-peach md:text-3xl">{{ fact.value }}</dd>
+                </div>
+            }
+        </dl>
+    </div>
+</section>

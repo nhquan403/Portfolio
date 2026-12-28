@@ -8,7 +8,9 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:portfolio": "node dist/portfolio/server/server.mjs",
-    "lint": "ng lint"
+    "lint": "ng lint",
+    "format": "prettier --write src",
+    "check": "npm run format && npm run lint && ng test --watch=false && npm run build"
   },
   "private": true,
   "packageManager": "npm@10.9.2",
@@ -21,6 +23,7 @@
     "@angular/platform-server": "^22.3.0",
     "@angular/router": "^22.3.0",
     "@angular/ssr": "^22.3.2",
+    "@fontsource-variable/geist": "^6.0.1",
     "express": "^5.1.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"

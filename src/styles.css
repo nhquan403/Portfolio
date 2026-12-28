@@ -1,3 +1,28 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+@import '@fontsource-variable/geist';
+
+@theme {
+    --font-sans: 'Geist Variable', system-ui, sans-serif;
+
+    --color-night: #08090b;
+    --color-card: #14161b;
+    --color-ink: #f3f2ef;
+    --color-soft: #b4b7be;
+    --color-line: #ffffff1f;
+    --color-peach: #ffb199;
+    --color-ice: #a9c6ff;
+}
+
+@layer base {
+    html {
+        color-schema: dark;
+    }
+
+    body {
+        @apply bg-night text-ink antialiased;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-4 outline-ice;
+    }
+}
