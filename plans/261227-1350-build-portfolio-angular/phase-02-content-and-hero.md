@@ -1,7 +1,7 @@
 ---
 phase: 2
 title: "Nội dung và hero tĩnh"
-status: pending
+status: in-progress
 priority: P1
 effort: "2 buổi"
 dependencies: [1]
@@ -25,13 +25,24 @@ Trang chủ hiện hero đúng chữ, font, màu của thiết kế; nội dung 
 
 ## Việc phải làm
 
-- [ ] Gõ `profile.ts` với interface `Profile`, `Fact` và mọi trường `readonly`.
-- [ ] Cài Geist, khai báo màu trong `@theme`: night, card, ink, soft, line, peach, ice.
-- [ ] Tạo component `Hero` nhận `profile` qua `input.required()`.
-- [ ] Tạo trang `Home`, nạp bằng `loadComponent`, truyền `PROFILE` xuống hero.
-- [ ] Tạo `Button` dạng directive cho thẻ `a` và `button`, hai kiểu: chính và phụ.
-- [ ] Thêm dải số liệu và nền chuyển màu tĩnh; nền này cũng là phương án dự phòng khi không có 3D.
+- [x] Gõ `profile.ts` với interface `Profile`, `Fact` và mọi trường `readonly`.
+- [x] Cài Geist, khai báo màu trong `@theme`: night, card, ink, soft, line, peach, ice.
+- [x] Tạo component `Hero` nhận `profile` qua `input.required()`.
+- [x] Tạo trang `Home`, nạp bằng `loadComponent`, truyền `PROFILE` xuống hero.
+- [x] Tạo `Button` dạng directive cho thẻ `a` và `button`, hai kiểu: chính và phụ.
+- [x] Thêm dải số liệu và nền chuyển màu tĩnh; nền này cũng là phương án dự phòng khi không có 3D.
 - [ ] Viết test: hero hiện đủ bốn số liệu, route gốc mở trang chủ.
+
+## Đang dừng ở đây (28/12)
+
+Hero đã có trên `main`, lint, 2 test và build đều qua. Còn sửa vài chữ gõ lệch:
+
+1. `src/styles.css`: `color-schema` thành `color-scheme`.
+2. `src/app/content/profile.ts`: `FPT software` thành `FPT Software` (2 chỗ), `marketplace` thành `marketplaces`, `5 years` thành `5+ years`.
+3. Thêm test: route gốc mở trang chủ.
+4. So ảnh với bản mẫu ở 1360x800 và 390x844.
+
+Sau đó sang Phase 3: thanh menu và chân trang.
 
 ## Vim luyện trong bài
 

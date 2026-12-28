@@ -29,7 +29,7 @@ Thiết kế đã chốt nằm ở [plan thiết kế](../261227-1014-angular-po
 | # | Phase | Buổi | Xong trước | Status |
 |---|---|---|---|---|
 | 1 | [Dựng project](./phase-01-start.md) | 2 | 29/12 | In progress |
-| 2 | [Nội dung và hero tĩnh](./phase-02-content-and-hero.md) | 2 | 31/12 | Pending |
+| 2 | [Nội dung và hero tĩnh](./phase-02-content-and-hero.md) | 2 | 31/12 | In progress |
 | 3 | [Khung trang: menu, chân trang, các mục](./phase-03-app-shell.md) | 4 | 04/01 | Pending |
 | 4 | [Đưa lên mạng sớm và CI](./phase-04-deploy-and-ci.md) | 1 | 05/01 | Pending |
 | 5 | [Work, Experience, How I work](./phase-05-home-sections.md) | 4 | 09/01 | Pending |

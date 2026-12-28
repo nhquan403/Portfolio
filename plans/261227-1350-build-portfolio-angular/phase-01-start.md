@@ -32,15 +32,15 @@ Repo có project Angular 22 chạy được, có luật format, lint và ranh gi
 - [x] Thay trang mẫu bằng khung `app.ts` chỉ có `<router-outlet />`, sửa test cho khớp.
 - [ ] Tạo repo sạch: README ngắn, commit đầu tiên, đẩy `main`, đặt `main` làm nhánh mặc định trên GitHub.
 
-## Đang dừng ở đây (27/12)
+## Đang dừng ở đây (28/12)
 
 **Đã có trên `main`, đã kiểm tra lint, test và build đều qua:** dựng project, ESLint với luật import, thụt lề 4 dấu cách, `app.ts` và `app.spec.ts` mới, đã xóa trang mẫu.
 
-**Còn lại của phase, theo thứ tự:**
+**Còn lại của phase (28/12, đã đối chiếu với `main` tại `a48e3cc`), theo thứ tự:**
 
-1. `npm install --package-lock-only`: lock file trên `main` vẫn lệch, `npm ci` báo lỗi. Chạy `npm ci` để kiểm tra, rồi commit `build: sync package lock`.
-2. README: "unit test" thành "unit tests", commit `docs: fix readme typo`.
-3. Bỏ server: `outputMode` sang `static`, gỡ `ssr.entry`, `security`, `src/server.ts`, `express`, `@types/express` và script `serve:ssr:portfolio`. Commit `build: prerender to static output`. Đã thử trên bản sao: lint và build đều qua.
+1. Bỏ server: `outputMode` sang `static`, gỡ `ssr.entry`, `security`, `src/server.ts`, `express`, `@types/express` và script `serve:ssr:portfolio`.
+2. `npm install --package-lock-only` rồi `npm ci`: lock file trên `main` vẫn lệch, `npm ci` báo lỗi.
+3. README: "unit test" thành "unit tests".
 4. Đặt `main` làm nhánh mặc định trên GitHub.
 
 **Cách hướng dẫn hợp nhất:** máy Mac, bàn phím không có mũi tên. Mỗi lượt là một phần hoàn chỉnh gồm nhiều file, chạy lên thấy được kết quả; vẫn ghi rõ phím Vim, chỉ giải thích kỹ phím mới.
