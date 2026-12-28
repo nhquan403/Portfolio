@@ -43,7 +43,7 @@ Repo có project Angular 22 chạy được, có luật format, lint và ranh gi
 3. Bỏ server: `outputMode` sang `static`, gỡ `ssr.entry`, `security`, `src/server.ts`, `express`, `@types/express` và script `serve:ssr:portfolio`. Commit `build: prerender to static output`. Đã thử trên bản sao: lint và build đều qua.
 4. Đặt `main` làm nhánh mặc định trên GitHub.
 
-**Cách hướng dẫn hợp nhất:** máy Mac, bàn phím không có mũi tên. Đưa từng đoạn ngắn, ghi rõ từng phím Vim theo thứ tự gõ từ trên xuống, chờ báo xong rồi mới qua đoạn kế.
+**Cách hướng dẫn hợp nhất:** máy Mac, bàn phím không có mũi tên. Mỗi lượt là một phần hoàn chỉnh gồm nhiều file, chạy lên thấy được kết quả; vẫn ghi rõ phím Vim, chỉ giải thích kỹ phím mới.
 
 ## Vim luyện trong bài
 
