@@ -8,7 +8,7 @@ import { Header } from './core/header/header';
     imports: [Footer, Header, RouterOutlet],
     template: `
         <a
-            class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-20 focus:rounded-full focus:bg-link focus:px-6 focus:py-3 focus:text-night"
+            class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-20 focus:rounded-full focus:bg-ink focus:px-6 focus:py-3 focus:text-night"
             href="#content"
             >Skip to content</a
         >

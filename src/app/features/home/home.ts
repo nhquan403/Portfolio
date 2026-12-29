@@ -15,7 +15,7 @@ import { Section } from '../../shared/section/section';
         />
         <app-section
             id="experience"
-            heading="Five items, from admin screens to healthcare services"
+            heading="Five teams, from admin screens to healthcare services"
             class="min-h-svh"
         />
         <app-section id="skills" heading="The tools I reach for" class="min-h-svh" />
