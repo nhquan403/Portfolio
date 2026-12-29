@@ -13,12 +13,12 @@ export interface Profile {
 
 export const PROFILE: Profile = {
     name: 'Nguyen Hong Quan',
-    role: 'a fullstack developer at FPT software',
+    role: 'a fullstack developer at FPT Software',
     strength: 'the screens people work in and the services behind them',
-    domains: 'healthcare, marketplace, pharmacies and retail',
+    domains: 'healthcare, marketplaces, pharmacies and retail',
     facts: [
         {
-            value: '5 years',
+            value: '5+ years',
             label: 'building products professionally',
         },
         {
@@ -31,7 +31,7 @@ export const PROFILE: Profile = {
         },
         {
             value: 'Best of 2025',
-            label: 'performance award, FPT software',
+            label: 'performance award, FPT Software',
         },
     ],
 };
