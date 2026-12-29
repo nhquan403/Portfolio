@@ -28,20 +28,18 @@ Repo có project Angular 22 chạy được, có luật format, lint và ranh gi
 - [x] Clone repo, tạo nhánh `main`, chạy `ng new` với Tailwind và SSR.
 - [x] Mở LazyVim, bật extra `lang.angular`, `lang.tailwind`, `formatting.prettier` bằng `:LazyExtras`.
 - [x] Cài `angular-eslint`, thêm luật cấm `content`, `shared`, `core` import từ `features`.
-- [ ] Đổi `outputMode` sang `static` và gỡ phần server Express, vì trang chỉ cần HTML tĩnh.
+- [x] Đổi `outputMode` sang `static` và gỡ phần server Express, vì trang chỉ cần HTML tĩnh.
 - [x] Thay trang mẫu bằng khung `app.ts` chỉ có `<router-outlet />`, sửa test cho khớp.
 - [ ] Tạo repo sạch: README ngắn, commit đầu tiên, đẩy `main`, đặt `main` làm nhánh mặc định trên GitHub.
 
-## Đang dừng ở đây (28/12)
+## Đang dừng ở đây (29/12)
 
 **Đã có trên `main`, đã kiểm tra lint, test và build đều qua:** dựng project, ESLint với luật import, thụt lề 4 dấu cách, `app.ts` và `app.spec.ts` mới, đã xóa trang mẫu.
 
-**Còn lại của phase (28/12, đã đối chiếu với `main` tại `a48e3cc`), theo thứ tự:**
+**Còn lại của phase (29/12, đã đối chiếu với `main` tại `7460c4f`):**
 
-1. Bỏ server: `outputMode` sang `static`, gỡ `ssr.entry`, `security`, `src/server.ts`, `express`, `@types/express` và script `serve:ssr:portfolio`.
-2. `npm install --package-lock-only` rồi `npm ci`: lock file trên `main` vẫn lệch, `npm ci` báo lỗi.
-3. README: "unit test" thành "unit tests".
-4. Đặt `main` làm nhánh mặc định trên GitHub.
+1. Lock file trên `main` vẫn lệch, `npm ci` báo lỗi. Chạy `rm -rf node_modules && npm install --package-lock-only && npm ci`.
+2. Đặt `main` làm nhánh mặc định trên GitHub.
 
 **Cách hướng dẫn hợp nhất:** máy Mac, bàn phím không có mũi tên. Mỗi lượt là một phần hoàn chỉnh gồm nhiều file, chạy lên thấy được kết quả; vẫn ghi rõ phím Vim, chỉ giải thích kỹ phím mới.
 
@@ -55,8 +53,8 @@ Vì sao dựng HTML sẵn thay vì chạy server. Vì sao cần luật ranh gi�
 
 ## Kiểm tra trước khi qua bài sau
 
-- [ ] `npx ng lint`, `npx ng test --watch=false`, `npx ng build` đều qua
-- [ ] Thử import sai tầng thì lint báo lỗi
+- [x] `npx ng lint`, `npx ng test --watch=false`, `npx ng build` đều qua
+- [x] Thử import sai tầng thì lint báo lỗi
 - [ ] `node -v` đạt yêu cầu
 
 ## Commit

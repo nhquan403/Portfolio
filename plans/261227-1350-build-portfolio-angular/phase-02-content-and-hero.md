@@ -31,18 +31,11 @@ Trang chủ hiện hero đúng chữ, font, màu của thiết kế; nội dung 
 - [x] Tạo trang `Home`, nạp bằng `loadComponent`, truyền `PROFILE` xuống hero.
 - [x] Tạo `Button` dạng directive cho thẻ `a` và `button`, hai kiểu: chính và phụ.
 - [x] Thêm dải số liệu và nền chuyển màu tĩnh; nền này cũng là phương án dự phòng khi không có 3D.
-- [ ] Viết test: hero hiện đủ bốn số liệu, route gốc mở trang chủ.
+- [x] Viết test: hero hiện đủ bốn số liệu, route gốc mở trang chủ.
 
-## Đang dừng ở đây (28/12)
+## Đang dừng ở đây (29/12)
 
-Hero đã có trên `main`, lint, 2 test và build đều qua. Còn sửa vài chữ gõ lệch:
-
-1. `src/styles.css`: `color-schema` thành `color-scheme`.
-2. `src/app/content/profile.ts`: `FPT software` thành `FPT Software` (2 chỗ), `marketplace` thành `marketplaces`, `5 years` thành `5+ years`.
-3. Thêm test: route gốc mở trang chủ.
-4. So ảnh với bản mẫu ở 1360x800 và 390x844.
-
-Sau đó sang Phase 3: thanh menu và chân trang.
+Code đã xong trên `main`. Chỉ còn so ảnh với bản mẫu ở 1360x800 và 390x844.
 
 ## Vim luyện trong bài
 
@@ -54,9 +47,9 @@ Signal input khác `@Input` cũ thế nào. `track` trong `@for` để làm gì.
 
 ## Kiểm tra trước khi qua bài sau
 
-- [ ] Lint, test, build qua
+- [x] Lint, test, build qua
 - [ ] So ảnh với `design.html` ở 1360x800 và 390x844
-- [ ] Không tràn ngang ở 390px
+- [x] Không tràn ngang ở 390px
 
 ## Commit
 

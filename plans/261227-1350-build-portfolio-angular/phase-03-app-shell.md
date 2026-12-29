@@ -1,7 +1,7 @@
 ---
 phase: 3
 title: "Khung trang: menu, chân trang, các mục"
-status: pending
+status: in-progress
 priority: P1
 effort: "4 buổi"
 dependencies: [2]
@@ -26,13 +26,28 @@ Có menu nổi biết mình đang ở mục nào, đường tắt cho bàn phím
 
 ## Việc phải làm
 
-- [ ] Khai báo danh sách menu trong `navigation.ts`: Quan, Work, Experience, Skills, Certificates, Contact.
+- [x] Khai báo danh sách menu trong `navigation.ts`: Quan, Work, Experience, Skills, Certificates, Contact.
 - [ ] Viết service `ActiveSection` dùng `IntersectionObserver`, trả ra một signal; chỉ chạy trên trình duyệt.
 - [ ] Viết `Header` dạng viên nang nổi, mục đang xem có `aria-current`; trên điện thoại chỉ hiện Quan, Work, Contact.
-- [ ] Viết `Footer` là dải copyright riêng dưới cùng, năm tự cập nhật.
-- [ ] Viết `Section` để các mục dùng chung lề, khoảng cách và tiêu đề.
-- [ ] Thêm đường tắt "Skip to content" và viền focus nhìn thấy được.
-- [ ] Đặt bảy mục vào trang chủ theo đúng thứ tự thiết kế.
+- [x] Viết `Footer` là dải copyright riêng dưới cùng, năm tự cập nhật.
+- [x] Viết `Section` để các mục dùng chung lề, khoảng cách và tiêu đề.
+- [x] Thêm đường tắt "Skip to content" và viền focus nhìn thấy được.
+- [x] Đặt bảy mục vào trang chủ theo đúng thứ tự thiết kế.
+
+## Đang dừng ở đây (29/12)
+
+Trên `main` tại `7460c4f` đã có menu, chân trang, đường tắt và bảy mục; lint, 3 test, build đều qua.
+
+**Lỗi cần sửa, kiểm tra lại trên `main` trước khi làm tiếp** (chủ dự án báo đã sửa và đẩy, nhưng commit chưa thấy trên GitHub):
+
+1. `header.html`: `href="${{ item.id }}"` thành `href="#{{ item.id }}"`, hiện bấm menu không đi đúng chỗ.
+2. `app.ts`: `focus:bg-link` thành `focus:bg-ink`.
+3. `home.ts`: `Five items` thành `Five teams`.
+4. `navigation.ts`: `onPhone: false` cho `experience`, `skills`, `certificates`.
+
+**Bài đã gửi, chưa làm:** menu sáng theo mục đang xem. File mới `core/active-section/active-section.ts` (service giữ signal), `core/active-section/track-section.ts` (directive `appTrackSection`), `core/header/header.spec.ts`; sửa `header.ts`, `header.html`, `home.ts`, `app.routes.spec.ts`. Đã thử trên bản sao: 4 test qua, menu sáng đúng ở 1360 và 390 px. Chưa có test riêng cho `ActiveSection`.
+
+**Ghi chú:** test dùng hàm toàn cục, không import `describe` từ `vitest`, theo ý chủ dự án. File `.ts` mới bị báo đỏ `describe` cho tới khi lưu rồi nạp lại bằng `:e`.
 
 ## Vim luyện trong bài
 
