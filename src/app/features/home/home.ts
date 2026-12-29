@@ -1,11 +1,28 @@
 import { Component } from '@angular/core';
 import { PROFILE } from '../../content/profile';
 import { Hero } from './hero/hero';
+import { Section } from '../../shared/section/section';
 
 @Component({
     selector: 'app-home',
-    imports: [Hero],
-    template: `<app-hero [profile]="profile" />`,
+    imports: [Hero, Section],
+    template: `
+        <app-hero id="top" [profile]="profile" />
+        <app-section
+            id="work"
+            heading="Products people rely on during a working day"
+            class="min-h-svh"
+        />
+        <app-section
+            id="experience"
+            heading="Five items, from admin screens to healthcare services"
+            class="min-h-svh"
+        />
+        <app-section id="skills" heading="The tools I reach for" class="min-h-svh" />
+        <app-section id="certificates" heading="Certified in cloud and AI" class="min-h-svh" />
+        <app-section id="approach" heading="How I work with a team" class="min-h-svh" />
+        <app-section id="contact" heading="Let's talk" class="min-h-svh" />
+    `,
 })
 export class Home {
     protected readonly profile = PROFILE;
