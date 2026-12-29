@@ -1,0 +1,12 @@
+<header class="fixed inset-x-0 top-3.5 z-10 flex justify-center">
+    <nav class="flex gap-0.5 rounded-full bg-card/95 p-1 ring-1 ring-line" aria-label="Main">
+        @for (item of items; track item.id) {
+            <a
+                class="h-11 items-center rounded-full px-4 font-medium transition-colors not-last:hover:bg-white/10 last:bg-ink last:text-night"
+                [class]="item.onPhone ? 'flex' : 'hidden md:flex'"
+                href="${{ item.id }}"
+                >{{ item.label }}</a
+            >
+        }
+    </nav>
+</header>
