@@ -32,7 +32,7 @@ Thiết kế đã chốt nằm ở [plan thiết kế](../261227-1014-angular-po
 | 2 | [Nội dung và hero tĩnh](./phase-02-content-and-hero.md) | 2 | 31/12 | In progress |
 | 3 | [Khung trang: menu, chân trang, các mục](./phase-03-app-shell.md) | 4 | 04/01 | In progress |
 | 4 | [Đưa lên mạng sớm và CI](./phase-04-deploy-and-ci.md) | 1 | 05/01 | Pending |
-| 5 | [Work, Experience, How I work](./phase-05-home-sections.md) | 4 | 09/01 | Pending |
+| 5 | [Work, Experience, How I work](./phase-05-home-sections.md) | 4 | 09/01 | In progress |
 | 6 | [Contact: lá thư và liên hệ](./phase-06-contact-form.md) | 3 | 12/01 | Pending |
 | 7 | [Trang chi tiết dự án](./phase-07-case-study-pages.md) | 3 | 15/01 | Pending |
 | 8 | [Nền móng Three.js](./phase-08-three-foundation.md) | 3 | 18/01 | Pending |

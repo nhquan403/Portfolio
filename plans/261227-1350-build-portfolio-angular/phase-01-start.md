@@ -36,7 +36,7 @@ Repo có project Angular 22 chạy được, có luật format, lint và ranh gi
 
 **Đã có trên `main`, đã kiểm tra lint, test và build đều qua:** dựng project, ESLint với luật import, thụt lề 4 dấu cách, `app.ts` và `app.spec.ts` mới, đã xóa trang mẫu.
 
-**Còn lại của phase (02/01, đã đối chiếu với `main` tại `8c0a626`):**
+**Còn lại của phase (02/01, đã đối chiếu với `main` tại `9d2760c`):**
 
 1. Lock file trên `main` vẫn lệch, `npm ci` báo lỗi. Lệnh `npm install --package-lock-only` đã gửi hai lần nhưng file trên GitHub không đổi; lần tới tạo lại từ đầu bằng `rm -rf node_modules package-lock.json && npm install`, rồi chạy `npm ci` và xem kết quả trước khi commit. Phải xong trước Phase 4 vì CI dùng `npm ci`.
 2. Đặt `main` làm nhánh mặc định trên GitHub.

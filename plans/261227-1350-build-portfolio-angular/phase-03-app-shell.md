@@ -38,13 +38,9 @@ Có menu nổi biết mình đang ở mục nào, đường tắt cho bàn phím
 
 Trên `main` tại `8c0a626` đã có menu sáng theo mục đang xem; lint, 4 test, build đều qua. Link menu đã sửa đúng.
 
-**Còn lại:**
+Danh sách mục hiện trên điện thoại đã đúng: Quan, Work, Contact.
 
-1. `navigation.ts`: `work` phải là `onPhone: true`, `certificates` phải là `onPhone: false`. Hiện điện thoại hiện Quan, Certificates, Contact thay vì Quan, Work, Contact.
-2. Dùng Tab đi hết menu và cuộn thử trên trình duyệt.
-3. Chưa có test riêng cho `ActiveSection`.
-
-Sau đó sang Phase 4: deploy và CI.
+**Còn lại:** dùng Tab đi hết menu trên trình duyệt; chưa có test riêng cho `ActiveSection`.
 
 **Ghi chú:** test dùng hàm toàn cục, không import `describe` từ `vitest`, theo ý chủ dự án. File `.ts` mới bị báo đỏ `describe` cho tới khi lưu rồi nạp lại bằng `:e`.
 

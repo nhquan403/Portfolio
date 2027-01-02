@@ -1,7 +1,7 @@
 ---
 phase: 5
 title: "Work, Experience, How I work"
-status: pending
+status: in-progress
 priority: P1
 effort: "4 buổi"
 dependencies: [3]
@@ -32,6 +32,17 @@ Người xem hiểu bạn đã làm gì chỉ bằng chữ và hình, chưa cầ
 - [ ] Experience: cột trái đứng yên, năm và thanh Frontend/Backend chạy theo công ty đang đọc.
 - [ ] How I work: dải bốn bước.
 - [ ] Test: đủ sáu dự án, đủ năm công ty, công ty đang đọc đổi đúng.
+
+## Đang dừng ở đây (02/01)
+
+Trên `main` tại `9d2760c` đã có danh sách năm thẻ công ty (`jobs.ts`, `experience/`, `experience/job-card/`); lint, 5 test, build đều qua.
+
+**Sửa trước khi làm tiếp**, trong `job-card.html`:
+
+1. Dòng 2: `justiry-between` thành `justify-between`.
+2. Dòng 20: `ckass=` thành `class=`. Hiện bốn việc của mỗi công ty không chia hai cột.
+
+**Chưa làm của mục Experience:** cột trái đứng yên với năm và thanh Frontend/Backend; màu ô nổi bật riêng cho từng công ty. Chủ dự án chưa xác nhận nội dung trong `jobs.ts` đúng với CV.
 
 ## Vim luyện trong bài
 
