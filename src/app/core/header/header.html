@@ -2,8 +2,9 @@
     <nav class="flex gap-0.5 rounded-full bg-card/95 p-1 ring-1 ring-line" aria-label="Main">
         @for (item of items; track item.id) {
             <a
-                class="h-11 items-center rounded-full px-4 font-medium transition-colors not-last:hover:bg-white/10 last:bg-ink last:text-night"
+                class="h-11 items-center rounded-full px-4 font-medium transition-colors not-last:hover:bg-white/10 last:bg-ink not-last:aria-[current=true]:bg-white/10 last:text-night"
                 [class]="item.onPhone ? 'flex' : 'hidden md:flex'"
+                [attr.aria-current]="item.id === activeId() ? 'true' : null"
                 href="#{{ item.id }}"
                 >{{ item.label }}</a
             >
