@@ -27,25 +27,24 @@ Có menu nổi biết mình đang ở mục nào, đường tắt cho bàn phím
 ## Việc phải làm
 
 - [x] Khai báo danh sách menu trong `navigation.ts`: Quan, Work, Experience, Skills, Certificates, Contact.
-- [ ] Viết service `ActiveSection` dùng `IntersectionObserver`, trả ra một signal; chỉ chạy trên trình duyệt.
+- [x] Viết service `ActiveSection` dùng `IntersectionObserver`, trả ra một signal; chỉ chạy trên trình duyệt.
 - [ ] Viết `Header` dạng viên nang nổi, mục đang xem có `aria-current`; trên điện thoại chỉ hiện Quan, Work, Contact.
 - [x] Viết `Footer` là dải copyright riêng dưới cùng, năm tự cập nhật.
 - [x] Viết `Section` để các mục dùng chung lề, khoảng cách và tiêu đề.
 - [x] Thêm đường tắt "Skip to content" và viền focus nhìn thấy được.
 - [x] Đặt bảy mục vào trang chủ theo đúng thứ tự thiết kế.
 
-## Đang dừng ở đây (29/12)
+## Đang dừng ở đây (02/01)
 
-Trên `main` tại `7460c4f` đã có menu, chân trang, đường tắt và bảy mục; lint, 3 test, build đều qua.
+Trên `main` tại `8c0a626` đã có menu sáng theo mục đang xem; lint, 4 test, build đều qua. Link menu đã sửa đúng.
 
-**Lỗi cần sửa, kiểm tra lại trên `main` trước khi làm tiếp** (chủ dự án báo đã sửa và đẩy, nhưng commit chưa thấy trên GitHub):
+**Còn lại:**
 
-1. `header.html`: `href="${{ item.id }}"` thành `href="#{{ item.id }}"`, hiện bấm menu không đi đúng chỗ.
-2. `app.ts`: `focus:bg-link` thành `focus:bg-ink`.
-3. `home.ts`: `Five items` thành `Five teams`.
-4. `navigation.ts`: `onPhone: false` cho `experience`, `skills`, `certificates`.
+1. `navigation.ts`: `work` phải là `onPhone: true`, `certificates` phải là `onPhone: false`. Hiện điện thoại hiện Quan, Certificates, Contact thay vì Quan, Work, Contact.
+2. Dùng Tab đi hết menu và cuộn thử trên trình duyệt.
+3. Chưa có test riêng cho `ActiveSection`.
 
-**Bài đã gửi, chưa làm:** menu sáng theo mục đang xem. File mới `core/active-section/active-section.ts` (service giữ signal), `core/active-section/track-section.ts` (directive `appTrackSection`), `core/header/header.spec.ts`; sửa `header.ts`, `header.html`, `home.ts`, `app.routes.spec.ts`. Đã thử trên bản sao: 4 test qua, menu sáng đúng ở 1360 và 390 px. Chưa có test riêng cho `ActiveSection`.
+Sau đó sang Phase 4: deploy và CI.
 
 **Ghi chú:** test dùng hàm toàn cục, không import `describe` từ `vitest`, theo ý chủ dự án. File `.ts` mới bị báo đỏ `describe` cho tới khi lưu rồi nạp lại bằng `:e`.
 
@@ -59,7 +58,7 @@ Vì sao dùng service chứa signal thay cho RxJS ở đây. Vì sao code đụn
 
 ## Kiểm tra trước khi qua bài sau
 
-- [ ] Lint, test, build qua; build tĩnh không lỗi `window is not defined`
+- [x] Lint, test, build qua; build tĩnh không lỗi `window is not defined`
 - [ ] Dùng Tab đi hết menu, thấy rõ focus
 - [ ] Cuộn tới đâu menu sáng đúng mục đó
 
