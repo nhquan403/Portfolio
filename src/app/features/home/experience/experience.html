@@ -1,0 +1,5 @@
+<ol class="mt-14 grid gap-5 md:mt-20">
+    @for (job of jobs(); track job.company) {
+        <li><app-job-card [job]="job" /></li>
+    }
+</ol>
